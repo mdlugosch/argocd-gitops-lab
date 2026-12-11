@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-echo-v2
+  namespace: echo-basic
+  labels:
+    app: cloud-echo-v2
+spec:
+  type: ClusterIP
+  selector:
+    app: cloud-echo-v2
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
